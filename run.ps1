@@ -1,4 +1,4 @@
-param([string]$VerifyBase, [switch]$InitOnly)
+param([string]$PublicUrl)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot
 try {
@@ -19,16 +19,8 @@ try {
         & $maven -q package
         if ($LASTEXITCODE -ne 0) { throw 'Maven build failed.' }
     }
-    if ($VerifyBase) {
-        $env:EDCMS_VERIFY_BASE = $VerifyBase
-    } elseif ((-not $env:EDCMS_VERIFY_BASE) -and (Test-Path -LiteralPath '.local\verifier-url.txt')) {
-        $env:EDCMS_VERIFY_BASE = (Get-Content -LiteralPath '.local\verifier-url.txt' -Raw).Trim()
-    }
-    if ($InitOnly) {
-        & $java '-Djava.awt.headless=true' -jar 'target\edcms.jar' --init-only
-    } else {
-        & $java '-Djava.awt.headless=true' -jar 'target\edcms.jar'
-    }
+    if ($PublicUrl) { $env:EDCMS_PUBLIC_URL = $PublicUrl }
+    & $java '-Djava.awt.headless=true' -jar 'target\edcms.jar'
     if ($LASTEXITCODE -ne 0) { throw 'EDCMS did not start. See the message above.' }
 } finally {
     Pop-Location
