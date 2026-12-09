@@ -1,0 +1,5 @@
+/target/
+/.local/
+/.toolchain/
+/.vercel/
+*.log

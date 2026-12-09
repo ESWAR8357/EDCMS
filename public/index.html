@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check whether a participation certificate was signed by the configured event issuer.">
+<title>Verify certificate | EDCMS</title><link href="style.css" rel="stylesheet"><script src="verify.js" defer></script></head>
+<body><main>
+  <p class="eyebrow">EDCMS · Certificate verification</p>
+  <h1>Verify a certificate</h1>
+  <p>Open the QR code on a certificate or paste the verification link below.</p>
+  <form id="lookup"><label for="link">Certificate link or code</label><input id="link" maxlength="1800" required autocomplete="off" spellcheck="false" placeholder="Paste a QR verification link"><button>Verify</button></form>
+  <section id="result" class="card" aria-live="polite" hidden><h2 id="status"></h2><p id="detail"></p><dl id="fields" hidden>
+    <dt>Participant</dt><dd id="participant"></dd><dt>Event</dt><dd id="event"></dd><dt>Event date</dt><dd id="date"></dd><dt>Certificate ID</dt><dd id="certificateId"></dd>
+  </dl></section>
+  <p class="fine">Verification runs in your browser. Compare the verified details with the certificate you were given.</p>
+</main></body></html>
