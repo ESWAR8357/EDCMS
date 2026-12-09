@@ -1,1 +1,1 @@
-# Replace with EDCMS_PUBLIC_KEY printed by the Java app before deploying.
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEi2cLus+r9W+TxuC0bCT3T88441nS/dPXDsczH0HmwZg+JJNq0Lni3cachIcugp2AIQ9ex3lPf1BFBxdYTQtj7w==
