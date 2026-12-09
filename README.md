@@ -11,7 +11,7 @@ Use Java 17 or newer. If the prebuilt target/edcms.jar isn't present, install Ma
 
     java -Djava.awt.headless=true -jar target/edcms.jar
 
-Visit **http://127.0.0.1:8787/**. The program prints a temporary local-only admin password when ADMIN_PASSWORD isn't configured. Set ADMIN_PASSWORD (minimum 12 characters locally) to keep using the same password. Local records are stored in .local/certificates-v2.tsv. Back it up privately, not in Git. The local demo serves loopback only, so a phone cannot follow its QR. To test local QR on the same PC, copy the QR's URL to the same PC or enter the short code in the portal.
+Visit **http://127.0.0.1:8787/**. The program prints a temporary local-only admin password when ADMIN_PASSWORD isn't configured. Set ADMIN_PASSWORD (minimum 10 characters) to keep using the same password. Local records are stored in .local/certificates-v2.tsv. Back it up privately, not in Git. The local demo serves loopback only, so a phone cannot follow its QR. To test local QR on the same PC, copy the QR's URL to the same PC or enter the short code in the portal.
 
 ## CSV
 
@@ -32,7 +32,7 @@ The Dockerfile builds and starts the Java application on port 3000. The service 
 | EDCMS_HOSTED | true (already set in Docker) |
 | PORT | 3000 (already set in Docker) |
 | EDCMS_PUBLIC_URL | Stable public HTTPS origin, without a path; otherwise uses VERCEL_PROJECT_PRODUCTION_URL if available |
-| ADMIN_PASSWORD | Strong random organizer password, at least 16 characters |
+| ADMIN_PASSWORD | Organizer password, at least 10 characters; a long randomly generated one is recommended |
 | EDCMS_SESSION_SECRET | Random secret of at least 32 characters; shared across instances |
 | BLOB_READ_WRITE_TOKEN | Connect a dedicated private Vercel Blob store with its read-write token; BLOB_STORE_ID is normally added automatically. |
 | DATABASE_URL (alternative) | PostgreSQL URI containing user, password, host and database; POSTGRES_URL is accepted instead. The driver verifies a trusted server certificate. |

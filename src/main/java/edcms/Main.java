@@ -46,9 +46,11 @@ public final class Main {
         String sessionKey=System.getenv("EDCMS_SESSION_SECRET");
         String database=System.getenv().getOrDefault("DATABASE_URL",System.getenv("POSTGRES_URL"));
         String blobToken=System.getenv("BLOB_READ_WRITE_TOKEN");
-        if(HOSTED && (password==null||password.length()<16||sessionKey==null||sessionKey.length()<32)
-            || !HOSTED && password!=null && password.length()<12) {
-            throw new IllegalArgumentException("Set strong ADMIN_PASSWORD and EDCMS_SESSION_SECRET before starting.");
+        if ((HOSTED && password == null) || (password != null && password.length() < 10)) {
+            throw new IllegalArgumentException("ADMIN_PASSWORD must contain at least 10 characters.");
+        }
+        if (HOSTED && (sessionKey == null || sessionKey.length() < 32)) {
+            throw new IllegalArgumentException("Set EDCMS_SESSION_SECRET to at least 32 characters.");
         }
         if(password==null) {
             password=random(15);
